@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Six-String Path — A Guitarist's Field Manual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Bebas+Neue&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0e0805;
+    --mahogany: #1a0e0a;
+    --wood: #2d1810;
+    --wood-2: #3d2418;
+    --brass: #c19553;
+    --gold: #e8b84a;
+    --gold-bright: #f4c542;
+    --cream: #f5e6d3;
+    --cream-dim: #c9b89a;
+    --rust: #8b2c2c;
+    --string: rgba(245, 230, 211, 0.35);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--mahogany);
+    color: var(--cream);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(193, 149, 83, 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 100%, rgba(139, 44, 44, 0.06) 0%, transparent 50%),
+      repeating-linear-gradient(
+        90deg,
+        transparent 0px,
+        transparent 3px,
+        rgba(0, 0, 0, 0.03) 3px,
+        rgba(0, 0, 0, 0.03) 4px
+      );
+  }
+
+  /* Noise overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.35;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+
+  /* ─────────── HERO ─────────── */
+  .hero {
+    min-height: 100vh;
+    padding: 3rem 2rem 4rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-bottom: 1px solid rgba(193, 149, 83, 0.2);
+  }
+
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--brass);
+    text-transform: uppercase;
+    margin-bottom: 4rem;
+    border-top: 1px solid var(--brass);
+    border-bottom: 1px solid var(--brass);
+    padding: 0.6rem 0;
+  }
+
+  .hero-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    text-align: center;
+  }
+
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+
+  .eyebrow span {
+    display: inline-block;
+    padding: 0 1rem;
+  }
+
+  .eyebrow::before, .eyebrow::after {
+    content: '✦';
+    color: var(--brass);
+  }
+
+  h1.title {
+    font-family: 'Cinzel', serif;
+    font-weight: 800;
+    font-size: clamp(3rem, 11vw, 9rem);
+    line-height: 0.9;
+    color: var(--cream);
+    letter-spacing: 0.02em;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 2px 0 rgba(0,0,0,0.5);
+    position: relative;
+  }
+
+  h1.title em {
+    display: block;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--gold);
+    font-size: 0.55em;
+    letter-spacing: 0.08em;
+    margin: 0.3em 0;
+  }
+
+  .hero-subtitle {
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    color: var(--cream-dim);
+    max-width: 600px;
+    margin: 2rem auto 3rem;
+    line-height: 1.5;
+  }
+
+  /* Strings decoration */
+  .strings {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    pointer-events: none;
+    opacity: 0.5;
+  }
+  .strings.top { top: 12%; }
+  .strings.bottom { bottom: 12%; }
+  .strings .s {
+    height: 1px;
+    background: var(--string);
+    box-shadow: 0 1px 2px rgba(245, 230, 211, 0.1);
+  }
+  .strings .s:nth-child(1) { height: 0.5px; opacity: 0.4; }
+  .strings .s:nth-child(2) { height: 0.8px; opacity: 0.5; }
+  .strings .s:nth-child(3) { height: 1px; opacity: 0.6; }
+  .strings .s:nth-child(4) { height: 1.5px; opacity: 0.7; }
+  .strings .s:nth-child(5) { height: 2px; opacity: 0.8; }
+  .strings .s:nth-child(6) { height: 2.5px; opacity: 0.9; }
+
+  /* ─────────── PATH NAV ─────────── */
+  .path-nav {
+    padding: 5rem 2rem;
+    text-align: center;
+    background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.2));
+  }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    color: var(--brass);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  h2.section-title {
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: var(--cream);
+    letter-spacing: 0.02em;
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  h2.section-title em {
+    font-style: italic;
+    color: var(--gold);
+    font-weight: 400;
+  }
+
+  .section-dek {
+    font-style: italic;
+    color: var(--cream-dim);
+    max-width: 600px;
+    margin: 0 auto 4rem;
+    font-size: 1.1rem;
+  }
+
+  .path-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .path-card {
+    border: 1px solid rgba(193, 149, 83, 0.3);
+    background: linear-gradient(180deg, rgba(45, 24, 16, 0.6), rgba(26, 14, 10, 0.8));
+    padding: 2rem 1.5rem;
+    text-align: left;
+    text-decoration: none;
+    color: var(--cream);
+    transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .path-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--brass), var(--gold-bright), var(--brass));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  .path-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -20px rgba(0,0,0,0.6);
+  }
+
+  .path-card:hover::before {
+    transform: scaleX(1);
+  }
+
+  .path-num {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    color: var(--brass);
+    letter-spacing: 0.3em;
+    margin-bottom: 1rem;
+  }
+
+  .path-card h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.6rem;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+    line-height: 1.1;
+  }
+
+  .path-card .duration {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    letter-spacing: 0.1em;
+  }
+
+  .path-card p {
+    font-size: 0.95rem;
+    color: var(--cream-dim);
+    line-height: 1.6;
+  }
+
+  /* ─────────── LEVEL SECTIONS ─────────── */
+  .level {
+    padding: 6rem 2rem;
+    position: relative;
+    border-top: 1px solid rgba(193, 149, 83, 0.15);
+  }
+
+  .level-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .level-header {
+    display: flex;
+    align-items: baseline;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px dashed rgba(193, 149, 83, 0.3);
+  }
+
+  .level-roman {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(4rem, 10vw, 7rem);
+    color: var(--gold);
+    line-height: 1;
+    font-weight: 800;
+    text-shadow: 2px 2px 0 var(--rust);
+  }
+
+  .level-titles {
+    flex: 1;
+    min-width: 250px;
+  }
+
+  .level-titles .stage {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    color: var(--brass);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .level-titles h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--cream);
+    line-height: 1;
+    margin-bottom: 0.8rem;
+  }
+
+  .level-titles h2 em {
+    font-style: italic;
+    color: var(--gold);
+    font-weight: 400;
+  }
+
+  .level-titles .meta {
+    color: var(--cream-dim);
+    font-style: italic;
+    font-size: 1.05rem;
+  }
+
+  /* Pull quote / mission */
+  .mission {
+    border-left: 3px solid var(--gold);
+    padding: 1rem 1.5rem;
+    margin: 2.5rem 0;
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--cream);
+    background: rgba(232, 184, 74, 0.05);
+  }
+
+  .mission strong {
+    font-style: normal;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  /* Two-column layout for level details */
+  .level-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem 4rem;
+    margin-top: 3rem;
+  }
+
+  @media (max-width: 720px) {
+    .level-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .level { padding: 4rem 1.25rem; }
+    .hero { padding: 2rem 1.25rem 3rem; }
+    .hero-top { font-size: 0.6rem; letter-spacing: 0.2em; }
+    .path-nav { padding: 4rem 1.25rem; }
+    body { font-size: 17px; }
+  }
+
+  .block h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(193, 149, 83, 0.25);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .block h4::before {
+    content: attr(data-icon);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--brass);
+    border: 1px solid var(--brass);
+    padding: 0.15rem 0.4rem;
+    letter-spacing: 0;
+  }
+
+  .block ul, .block ol {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .block li {
+    padding: 0.6rem 0 0.6rem 1.75rem;
+    position: relative;
+    border-bottom: 1px dotted rgba(193, 149, 83, 0.15);
+    color: var(--cream);
+    font-size: 1rem;
+  }
+
+  .block li:last-child { border-bottom: none; }
+
+  .block li::before {
+    position: absolute;
+    left: 0;
+    top: 0.6rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--brass);
+  }
+
+  .block ul li::before { content: '▸'; }
+
+  .block ol { counter-reset: item; }
+  .block ol li { counter-increment: item; }
+  .block ol li::before {
+    content: counter(item, decimal-leading-zero);
+    top: 0.7rem;
+  }
+
+  .block li b {
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .block li .tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--mahogany);
+    background: var(--brass);
+    padding: 0.1rem 0.4rem;
+    letter-spacing: 0.1em;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+  }
+
+  /* Practice schedule table */
+  .schedule {
+    margin: 1rem 0;
+    border: 1px solid rgba(193, 149, 83, 0.3);
+  }
+
+  .schedule-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 70px;
+    gap: 0.75rem;
+    padding: 0.65rem 0.9rem;
+    border-bottom: 1px dotted rgba(193, 149, 83, 0.2);
+    align-items: center;
+    font-size: 0.92rem;
+  }
+
+  .schedule-row:last-child { border-bottom: none; }
+
+  .schedule-row.head {
+    background: rgba(193, 149, 83, 0.1);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--brass);
+    text-transform: uppercase;
+  }
+
+  .schedule-row .time {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--gold);
+    font-size: 0.85rem;
+  }
+
+  .schedule-row .min {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--cream-dim);
+    font-size: 0.8rem;
+    text-align: right;
+  }
+
+  /* Chord box / song badges */
+  .songs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 0.6rem;
+    margin-top: 1rem;
+  }
+
+  .song {
+    border: 1px solid rgba(193, 149, 83, 0.3);
+    padding: 0.65rem 0.75rem;
+    font-size: 0.85rem;
+    background: rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+  }
+  .song:hover {
+    border-color: var(--gold);
+    background: rgba(232, 184, 74, 0.08);
+  }
+  .song .title { color: var(--cream); font-weight: 600; display: block; line-height: 1.2; }
+  .song .artist {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--brass);
+    letter-spacing: 0.05em;
+    display: block;
+    margin-top: 0.25rem;
+  }
+
+  /* Milestones timeline */
+  .milestones {
+    margin: 1rem 0;
+    position: relative;
+    padding-left: 1.5rem;
+    border-left: 2px solid var(--brass);
+  }
+
+  .milestone {
+    margin-bottom: 1.25rem;
+    position: relative;
+  }
+
+  .milestone::before {
+    content: '';
+    position: absolute;
+    left: -1.93rem;
+    top: 0.45rem;
+    width: 10px;
+    height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px var(--mahogany);
+  }
+
+  .milestone .when {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.15rem;
+  }
+
+  .milestone p {
+    color: var(--cream);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  /* Pitfalls warning style */
+  .pitfalls {
+    background: rgba(139, 44, 44, 0.12);
+    border: 1px solid rgba(139, 44, 44, 0.4);
+    padding: 1.25rem 1.5rem;
+    margin-top: 1rem;
+  }
+
+  .pitfalls h5 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    color: var(--rust);
+    letter-spacing: 0.15em;
+    margin-bottom: 0.6rem;
+  }
+
+  .pitfalls ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .pitfalls li {
+    font-size: 0.92rem;
+    padding: 0.3rem 0 0.3rem 1.25rem;
+    color: var(--cream);
+    position: relative;
+  }
+
+  .pitfalls li::before {
+    content: '✕';
+    color: var(--rust);
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+  }
+
+  /* Full width section variations */
+  .level.beginner { background: linear-gradient(180deg, transparent, rgba(232, 184, 74, 0.03)); }
+  .level.intermediate { background: linear-gradient(180deg, transparent, rgba(193, 149, 83, 0.04)); }
+  .level.advanced { background: linear-gradient(180deg, transparent, rgba(139, 44, 44, 0.04)); }
+  .level.master {
+    background:
+      linear-gradient(180deg, rgba(232, 184, 74, 0.04), transparent),
+      radial-gradient(ellipse at center, rgba(232, 184, 74, 0.06), transparent 70%);
+  }
+
+  /* Gear / tools section */
+  .toolkit {
+    padding: 5rem 2rem;
+    border-top: 1px solid rgba(193, 149, 83, 0.15);
+  }
+
+  .toolkit-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .gear-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .gear-card {
+    border: 1px solid rgba(193, 149, 83, 0.3);
+    padding: 1.25rem;
+    background: rgba(0,0,0,0.15);
+  }
+
+  .gear-card .icon {
+    font-family: 'Cinzel', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .gear-card h4 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    color: var(--cream);
+    margin-bottom: 0.4rem;
+  }
+
+  .gear-card p {
+    font-size: 0.88rem;
+    color: var(--cream-dim);
+    line-height: 1.5;
+  }
+
+  /* Footer */
+  footer {
+    padding: 4rem 2rem 3rem;
+    text-align: center;
+    border-top: 1px solid rgba(193, 149, 83, 0.2);
+    background: rgba(0,0,0,0.3);
+  }
+
+  footer .mark {
+    font-family: 'Cinzel', serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+    letter-spacing: 0.3em;
+    margin-bottom: 1rem;
+  }
+
+  footer p {
+    color: var(--cream-dim);
+    font-style: italic;
+    max-width: 500px;
+    margin: 0 auto;
+    font-size: 0.95rem;
+  }
+
+  footer .quote {
+    margin-top: 2rem;
+    color: var(--brass);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero h1.title { animation: fadeUp 1s ease-out 0.2s both; }
+  .hero-subtitle { animation: fadeUp 1s ease-out 0.5s both; }
+  .eyebrow { animation: fadeUp 1s ease-out 0.1s both; }
+
+  /* String vibration on hover-able elements */
+  @keyframes vibrate {
+    0%, 100% { transform: translateY(0); }
+    25% { transform: translateY(-0.5px); }
+    75% { transform: translateY(0.5px); }
+  }
+  .strings .s:hover { animation: vibrate 0.1s linear infinite; }
+</style>
+</head>
+<body>
+
+<!-- ───────────────────── HERO ───────────────────── -->
+<section class="hero">
+  <div class="hero-top">
+    <span>Vol. I · Issue 06</span>
+    <span>The Field Manual</span>
+    <span>Est. Anno Domini</span>
+  </div>
+
+  <div class="strings top">
+    <div class="s"></div><div class="s"></div><div class="s"></div>
+    <div class="s"></div><div class="s"></div><div class="s"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="eyebrow"><span>A Complete Guitarist's Field Manual</span></div>
+    <h1 class="title">The Six<em>— from first chord to —</em>String Path</h1>
+    <p class="hero-subtitle">
+      A no-nonsense practice plan for the absolute beginner, the restless intermediate,
+      and the player chasing mastery. Built around what actually works —
+      not what looks pretty in a video thumbnail.
+    </p>
+    <div class="eyebrow" style="margin-top: 2rem;">
+      <span>↓ Choose Your Tier ↓</span>
+    </div>
+  </div>
+
+  <div class="strings bottom">
+    <div class="s"></div><div class="s"></div><div class="s"></div>
+    <div class="s"></div><div class="s"></div><div class="s"></div>
+  </div>
+</section>
+
+<!-- ───────────────────── PATH NAV ───────────────────── -->
+<section class="path-nav">
+  <div class="section-label">— The Four Tiers —</div>
+  <h2 class="section-title">Find <em>your</em> stage</h2>
+  <p class="section-dek">Honesty matters more than ambition. Picking the right tier saves you months.</p>
+
+  <div class="path-grid">
+    <a href="#beginner" class="path-card">
+      <div class="path-num">TIER I</div>
+      <h3>The Beginner</h3>
+      <div class="duration">0 — 6 MONTHS</div>
+      <p>You're holding a guitar for the first time, or your fingers still hurt after a minute. The goal: pain-free open chords and your first complete song.</p>
+    </a>
+    <a href="#intermediate" class="path-card">
+      <div class="path-num">TIER II</div>
+      <h3>The Intermediate</h3>
+      <div class="duration">6 — 24 MONTHS</div>
+      <p>Open chords feel natural. Now: barre chords, fingerpicking, the pentatonic, and the dreaded F-major. You're past the cliff. The plateau is next.</p>
+    </a>
+    <a href="#advanced" class="path-card">
+      <div class="path-num">TIER III</div>
+      <h3>The Advanced</h3>
+      <div class="duration">2 — 5 YEARS</div>
+      <p>Fluent in two or three styles. Time to improvise over backing tracks, internalize the CAGED system, and start sounding like <em>you</em>, not a cover.</p>
+    </a>
+    <a href="#master" class="path-card">
+      <div class="path-num">TIER IV</div>
+      <h3>The Lifelong Player</h3>
+      <div class="duration">5+ YEARS</div>
+      <p>Mastery isn't a destination — it's a maintenance schedule. Composition, ear training, recording, performing, and teaching others the path.</p>
+    </a>
+  </div>
+</section>
+
+<!-- ───────────────────── BEGINNER ───────────────────── -->
+<section class="level beginner" id="beginner">
+  <div class="level-inner">
+    <div class="level-header">
+      <div class="level-roman">I</div>
+      <div class="level-titles">
+        <div class="stage">Tier One · 0 to 6 Months</div>
+        <h2>The <em>Beginner</em></h2>
+        <p class="meta">Fingertips toughen. Calluses form. Three chords change everything.</p>
+      </div>
+    </div>
+
+    <div class="mission">
+      <strong>The Mission</strong>
+      By month six, play <em>three full songs</em> cleanly, transition between G–C–D–Em–Am without looking, and hold a steady down-up strum at 80 BPM.
+    </div>
+
+    <div class="level-grid">
+
+      <div class="block">
+        <h4 data-icon="01">Daily Practice — 25 Minutes</h4>
+        <div class="schedule">
+          <div class="schedule-row head">
+            <span>Time</span><span>What you do</span><span>Min</span>
+          </div>
+          <div class="schedule-row">
+            <span class="time">00:00</span>
+            <span>Tune up. Stretch fingers. Loose wrist circles.</span>
+            <span class="min">2'</span>
+          </div>
+          <div class="schedule-row">
+            <span class="time">00:02</span>
+            <span>Chromatic 1-2-3-4 warm-up, low E to high E.</span>
+            <span class="min">5'</span>
+          </div>
+          <div class="schedule-row">
+            <span class="time">00:07</span>
+            <span>Chord shapes — one at a time, clean tone.</span>
+            <span class="min">5'</span>
+          </div>
+          <div class="schedule-row">
+            <span class="time">00:12</span>
+            <span>Chord transitions with metronome (start 50 BPM).</span>
+            <span class="min">8'</span>
+          </div>
+          <div class="schedule-row">
+            <span class="time">00:20</span>
+            <span>Play one song. Just for fun. Sing if you can.</span>
+            <span class="min">5'</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h4 data-icon="02">The 8 Chords That Open Every Door</h4>
+        <ul>
+          <li><b>E minor</b> — the easiest. Start here.</li>
+          <li><b>A minor</b> — second easiest. Just two fingers.</li>
+          <li><b>D major</b> — bright, ringing, watch your high E.</li>
+          <li><b>G major</b> — the workhorse of folk and pop.</li>
+          <li><b>C major</b> — the trickiest open chord. Be patient.</li>
+          <li><b>A major</b> — cram three fingers into one fret.</li>
+          <li><b>E major</b> — the foundation of blues and rock.</li>
+          <li><b>D minor</b> — sad and beautiful.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h4 data-icon="03">Monthly Milestones</h4>
+        <div class="milestones">
+          <div class="milestone">
+            <span class="when">Month 01</span>
+            <p>Tune by ear with an app. Play Em, Am, and D cleanly. Strum quarter notes in time.</p>
+          </div>
+          <div class="milestone">
+            <span class="when">Month 02</span>
+            <p>Add G and C. Transition Em → Am in under 2 seconds. Learn the down-down-up-up-down-up pattern.</p>
+          </div>
+          <div class="milestone">
+            <span class="when">Month 03</span>
+            <p>Play your first full song start to finish. <em>Knockin' on Heaven's Door</em> is the rite of passage.</p>
+          </div>
+          <div class="milestone">
+            <span class="when">Month 04</span>
+            <p>All 8 open chords. Use a capo. Read a basic chord chart without help.</p>
+          </div>
+          <div class="milestone">
+            <span class="when">Month 05</span>
+            <p>Play and sing simultaneously (yes, it's hard — that's the point). Learn one fingerpicking pattern.</p>
+          </div>
+          <div class="milestone">
+            <span class="when">Month 06</span>
+            <p>Three complete songs in your back pocket. First attempt at an F barre chord (don't panic if it buzzes).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h4 data-icon="04">First Songs to Learn (in order)</h4>
+        <div class="songs-grid">
+          <div class="song"><span class="title">Knockin' on Heaven's Door</span><span class="artist">Bob Dylan</span></div>
+          <div class="song"><span class="title">Horse with No Name</span><span class="artist">America</span></div>
+          <div class="song"><span class="title">Three Little Birds</span><span class="artist">Bob Marley</span></div>
+          <div class="song"><span class="title">Stand By Me</span><span class="artist">Ben E. King</span></div>
+          <div class="song"><span class="title">Wonderwall</span><span class="artist">Oasis</span></div>
+          <div class="song"><span class="title">Bad Moon Rising</span><span class="artist">CCR</span></div>
+          <div class="song"><span class="title">Leaving on a Jet Plane</span><span class="artist">J. Denver</span></div>
+          <div class="song"><span class="title">Brown Eyed Girl</span><span class="artist">Van Morrison</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="pitfalls">
+      <h5>⚠ Avoid these beginner traps</h5>
+      <ul>
+        <li>Practicing for two hours on Sunday and nothing the rest of the week. Daily &gt; long.</li>
+        <li>Buying expensive gear before you can play. A $150 acoustic is plenty for now.</li>
+        <li>Skipping the metronome. Without rhythm, technique is useless.</li>
+        <li>Pressing the strings too hard. Most "buzzing" comes from finger placement, not pressure.</li>
+        <li>Watching twenty tutorials and practicing for ten minutes. Reverse that ratio.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────── INTERMEDIATE ───────────────────── -->
+<section class="level intermediate" id="intermediate">
+  <div class="level-inner">
+    <div class="level-header">
+      <div class="level-roman">II</div>
+      <div class="level-titles">
+        <div class="stage">Tier Two · 6 to 24 Months</div>
+        <h2>The <em>Intermediate</em></h2>
+        <p class="meta">You're past the wall. Now comes the long, beautiful plateau.</p>
+      </div>
+    </div>
+
+    <div class="mission">
+      <strong>The Mission</strong>
+      Play a clean F barre chord. Improvise a one-minute solo over a 12-bar blues in A. Travis-pick a full song. Understand <em>why</em> the chords go where they do.
+    </div>
+
+    <div class="level-grid">
+
+      <div class="block">
+        <h4 data-icon="01">Daily Practice — 45 Minutes</h4>
+        <div class="schedule">
+          <div class="schedule-row head">
+            <span>Time</span><span>What you do</span><span>Min</span>
+          </div>
+          <div class="schedule-row">
+            <span class="time">00:00</span>
+            <span>Spider walk + chromatic exercises across all 6 strings.</span>
+            <span class="min">5'</span>
+          </div>
+          <div class="schedule-row">
+            <span class="time">00:05</span>
+            <span>Barre chord drills — F, Bm, B7 transitions.</span>
+            <span class="min">10'</span>
+          </div>
+          <div class="schedule-row">
+            <span class="time">00:15</span>
+            <span>Pentatonic scale — all 5 positions, 80 BPM, ascending and descending.</span>
+            <span class="min">10'</span>
+          </div>
+          <div class="schedule-row">
+            <span class="time">00:25</span>
+            <span>New song or technique focus (fingerpicking, palm muting, slides).</span>
+            <span class="min">15'</span>
+          </div>
+          <div class="schedule-row">
+            <span class="time">00:40</span>
+            <span>Improvise over a backing track. Don't think. Just feel.</span>
+            <span class="min">5'</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h4 data-icon="02">Techniques to Conquer</h4>
+        <ol>
+          <li><b>F major barre chord</b> — and accept that month one will sound terrible.</li>
+          <li><b>Travis picking</b> — alternating bass with melody on top.</li>
+          <li><b>Hammer-ons & pull-offs</b> — your first taste of legato.</li>
+          <li><b>Power chords + palm muting</b> — the engine of rock.</li>
+          <li><b>Minor pentatonic in 5 positions</b> — the blues vocabulary.</li>
+          <li><b>String bending</b> — half-step, whole-step, with vibrato.</li>
+          <li><b>The CAGED system</b> — how the fretboard actually connects.</li>
+          <li><b>Suspended & 7th chords</b> — color beyond major/minor.</li>
+        </ol>
+      </div>
+
+      <div class="block">
+        <h4 data-icon="03">Theory You Actually Need</h4>
+        <ul>
+          <li><b>The major scale</b> — every key, every shape. Memorize it. <span class="tag">CORE</span></li>
+          <li><b>Chord families (I-IV-V-vi)</b> — why songs in C use C, F, G, Am.</li>
+          <li><b>Intervals</b> — third, fifth, seventh, octave. Hear them.</li>
+          <li><b>The Circle of Fifths</b> — the map of all keys.</li>
+          <li><b>Time signatures</b> — 4/4 is most things; learn 3/4 and 6/8.</li>
+          <li><b>Reading tablature fluently</b> — bends, slides, vibrato notation.</li>
+          <li><b>Basic ear training</b> — name major and minor by ear. <span class="tag">DAILY</span></li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h4 data-icon="04">Songs That Build the Toolkit</h4>
+        <div class="songs-grid">
+          <div class="song"><span class="title">Tears in Heaven</span><span class="artist">Eric Clapton</span></div>
+          <div class="song"><span class="title">Hotel California (intro)</span><span class="artist">Eagles</span></div>
+          <div class="song"><span class="title">Black</span><span class="artist">Pearl Jam</span></div>
+          <div class="song"><span class="title">Blackbird</span><span class="artist">The Beatles</span></div>
+          <div class="song"><span class="title">Dust in the Wind</span><span class="artist">Kansas</span></div>
+          <div class="song"><span class="title">Stairway (first half)</span><span class="artist">Led Zeppelin</span></div>
+          <div class="song"><span class="title">Wish You Were Here</span><span class="artist">Pink Floyd</span></div>
+          <div class="song"><span class="title">Sweet Child o' Mine (intro)</span><span class="artist">G N' R</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="pitfalls">
+      <h5>⚠ The intermediate plateau is real — break it like this</h5>
+      <ul>
+        <li>Stop only playing things you already know. The discomfort <em>is</em> the practice.</li>
+        <li>Don't skip theory because it's boring. It's the difference between copying and creating.</li>
+        <li>Record yourself weekly. Your ears lie. The recording doesn't.</li>
+        <li>Find one player to obsess over. Learn three of their songs note-for-note.</li>
+        <li>Play with other humans. A jam session teaches more than a month of solo practice.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────── ADVANCED ───────────────────── -->
+<section class="level advanced" id="advanced">
+  <div class="level-inner">
+    <div class="level-header">
+      <div class="level-roman">III</div>
+      <div class="level-titles">
+        <div class="stage">Tier Three · 2 to 5 Years</div>
+        <h2>The <em>Advanced</em></h2>
+        <p class="meta">You can play. Now learn to <em>speak</em>.</p>
+      </div>
+    </div>
+
+    <div class="mission">
+      <strong>The Mission</strong>
+      Improvise a coherent two-minute solo in any key. Hear a chord progression once and identify it. Compose an original song with a verse, chorus, and bridge. Sound like you.
+    </div>
+
+    <div class="level-grid">
+
+      <div class="block">
+        <h4 data-icon="01">Daily Practice — 60 to 90 Minutes</h4>
+        <div class="schedule">
+          <div class="schedule-row head">
+            <span>Time</span><span>What you do</span><span>Min</span>
+          </div>
+          <div class="schedule-row">
+            <span class="time">00:00</span>
+            <span>Technical warm-up: alternate picking, string skipping, economy picking.</span>
+            <span class="min">10'</span>
+          </div>
+          <div class="schedule-row">
+            <span class="time">00:10</span>
+            <span>Scales: modes (Dorian, Mixolydian, Lydian) + arpeggios + 3-note-per-string runs.</span>
+            <span class="min">15'</span>
+          </div>
+          <div class="schedule-row">
+            <span class="time">00:25</span>
+            <span>Repertoire — work on one challenging piece until it's tight.</span>
+            <span class="min">20'</span>
+          </div>
+          <div class="schedule-row">
+            <span class="time">00:45</span>
+            <span>Improvisation over backing tracks in different keys/feels.</span>
+            <span class="min">15'</span>
+          </div>
+          <div class="schedule-row">
+            <span class="time">01:00</span>
+            <span>Ear training + transcribe a phrase from a recording (no tab).</span>
+            <span class="min">15'</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h4 data-icon="02">The Advanced Toolkit</h4>
+        <ol>
+          <li><b>All seven modes</b> — and when to actually use them.</li>
+          <li><b>Arpeggios</b> — major, minor, dominant 7, diminished, across the neck.</li>
+          <li><b>Sweep picking</b> — three-string, then five-string shapes.</li>
+          <li><b>Hybrid picking</b> — pick + middle/ring finger.</li>
+          <li><b>Tapping</b> — start with Van Halen, end somewhere else.</li>
+          <li><b>Chord-melody</b> — playing the chords and the melody simultaneously.</li>
+          <li><b>Drop tunings & alternate tunings</b> — DADGAD, Open G, Drop D.</li>
+          <li><b>Comping</b> — accompanying a vocalist or another lead instrument.</li>
+        </ol>
+      </div>
+
+      <div class="block">
+        <h4 data-icon="03">Genre Deep-Dives — Pick One</h4>
+        <ul>
+          <li><b>Blues</b> — 12-bar mastery, call and response, B.B. King vibrato. <em>Listen: SRV, B.B. King, Albert King.</em></li>
+          <li><b>Rock & Metal</b> — palm muting, gallop rhythms, harmonized leads. <em>Listen: Iron Maiden, Metallica, Rush.</em></li>
+          <li><b>Jazz</b> — ii-V-I, voice leading, chord substitutions. <em>Listen: Wes Montgomery, Joe Pass, Pat Metheny.</em></li>
+          <li><b>Fingerstyle</b> — independence, percussive playing. <em>Listen: Tommy Emmanuel, Andy McKee, Sungha Jung.</em></li>
+          <li><b>Classical</b> — sight-reading, rest stroke, repertoire. <em>Listen: Segovia, John Williams, Ana Vidović.</em></li>
+          <li><b>Country</b> — chicken pickin', pedal steel bends, Travis picking on steroids. <em>Listen: Brad Paisley, Albert Lee.</em></li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h4 data-icon="04">Pieces That Define the Tier</h4>
+        <div class="songs-grid">
+          <div class="song"><span class="title">Sultans of Swing</span><span class="artist">Dire Straits</span></div>
+          <div class="song"><span class="title">Comfortably Numb</span><span class="artist">Pink Floyd</span></div>
+          <div class="song"><span class="title">Little Wing</span><span class="artist">Hendrix / SRV</span></div>
+          <div class="song"><span class="title">Eruption (excerpts)</span><span class="artist">Van Halen</span></div>
+          <div class="song"><span class="title">Master of Puppets</span><span class="artist">Metallica</span></div>
+          <div class="song"><span class="title">Classical Gas</span><span class="artist">Mason Williams</span></div>
+          <div class="song"><span class="title">Europa</span><span class="artist">Santana</span></div>
+          <div class="song"><span class="title">Cliffs of Dover</span><span class="artist">Eric Johnson</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="pitfalls">
+      <h5>⚠ Where most advanced players stall</h5>
+      <ul>
+        <li>Speed obsession. Clean at 80 BPM beats sloppy at 160 every time.</li>
+        <li>Avoiding ear training. You'll always sound like a tab-reader without it.</li>
+        <li>Never composing. You can't truly internalize music you don't write.</li>
+        <li>Refusing to play simply. The hardest thing is making one note say everything.</li>
+        <li>Skipping the metronome. Yes — still. Forever.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────── MASTER ───────────────────── -->
+<section class="level master" id="master">
+  <div class="level-inner">
+    <div class="level-header">
+      <div class="level-roman">IV</div>
+      <div class="level-titles">
+        <div class="stage">Tier Four · 5 Years and Beyond</div>
+        <h2>The <em>Lifelong Player</em></h2>
+        <p class="meta">The instrument stops being a goal. It becomes a language you live in.</p>
+      </div>
+    </div>
+
+    <div class="mission">
+      <strong>The Mission</strong>
+      Mastery isn't arriving — it's <em>maintaining</em>. The practice room becomes a studio. Output replaces input. You make things the world hasn't heard before.
+    </div>
+
+    <div class="level-grid">
+
+      <div class="block">
+        <h4 data-icon="01">A Weekly Rhythm (not a daily one)</h4>
+        <ul>
+          <li><b>Monday</b> — technical maintenance. Scales, picking, the un-glamorous work.</li>
+          <li><b>Tuesday</b> — composition session. Two hours, no phone. Capture ideas.</li>
+          <li><b>Wednesday</b> — transcription. Pull a solo off a record by ear, note-for-note.</li>
+          <li><b>Thursday</b> — collaboration or rehearsal. Play with other musicians.</li>
+          <li><b>Friday</b> — recording. Track what you've been working on.</li>
+          <li><b>Saturday</b> — performance, jam, open mic, or live stream.</li>
+          <li><b>Sunday</b> — listen, study, rest the hands. The ear is also a muscle.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h4 data-icon="02">The Long-Game Disciplines</h4>
+        <ol>
+          <li><b>Composition</b> — write one song a month, minimum. Don't wait for inspiration.</li>
+          <li><b>Recording & production</b> — learn a DAW. Reaper, Logic, Ableton — pick one.</li>
+          <li><b>Performance</b> — open mics, gigs, online streams. Stage fright is a skill, not a flaw.</li>
+          <li><b>Teaching</b> — explaining something is how you finally understand it.</li>
+          <li><b>Maintenance</b> — set up your own guitars. Adjust truss rod, intonation, action.</li>
+          <li><b>Listening</b> — outside your genre. Mozart, Coltrane, Aphex Twin, Bach, Ravi Shankar.</li>
+          <li><b>Ear training (still)</b> — perfect pitch is rare; relative pitch is trainable.</li>
+        </ol>
+      </div>
+
+      <div class="block">
+        <h4 data-icon="03">Build a Body of Work</h4>
+        <div class="milestones">
+          <div class="milestone">
+            <span class="when">Year 05 — 06</span>
+            <p>Record and release your first EP. Even rough. Even imperfect. Ship it.</p>
+          </div>
+          <div class="milestone">
+            <span class="when">Year 06 — 08</span>
+            <p>Develop a signature sound. One thing — a tone, a style, a voicing — that's identifiably yours.</p>
+          </div>
+          <div class="milestone">
+            <span class="when">Year 08 — 10</span>
+            <p>Teach. One student. Then a class. Then a course. Teaching solidifies everything.</p>
+          </div>
+          <div class="milestone">
+            <span class="when">Forever</span>
+            <p>Keep a beginner's mind. The greatest players are the most curious. Practice until the day you don't.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h4 data-icon="04">North Stars to Study</h4>
+        <ul>
+          <li><b>Jeff Beck</b> — tone, expression, fearlessness.</li>
+          <li><b>Pat Metheny</b> — composition and lyricism.</li>
+          <li><b>Andrés Segovia</b> — discipline and the long arc of a life in music.</li>
+          <li><b>Joni Mitchell</b> — alternate tunings as architecture.</li>
+          <li><b>Django Reinhardt</b> — what's possible with two working fingers.</li>
+          <li><b>Tommy Emmanuel</b> — joy. Every performance, joy.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────── TOOLKIT ───────────────────── -->
+<section class="toolkit">
+  <div class="toolkit-inner">
+    <div class="section-label">— The Essentials —</div>
+    <h2 class="section-title">What you <em>actually</em> need</h2>
+    <p class="section-dek">Skip the gear acquisition spiral. These nine items cover every level.</p>
+
+    <div class="gear-grid">
+      <div class="gear-card"><div class="icon">⌬</div><h4>The Guitar</h4><p>Acoustic: Yamaha FG800 or Fender CD-60S. Electric: Squier Classic Vibe or Yamaha Pacifica. Don't overspend.</p></div>
+      <div class="gear-card"><div class="icon">♪</div><h4>A Clip-on Tuner</h4><p>Snark or D'Addario. $15. Tune every single time you pick the guitar up. Non-negotiable.</p></div>
+      <div class="gear-card"><div class="icon">⏱</div><h4>A Metronome</h4><p>Free app is fine. Soundbrenner if you want a pulse-based wearable. You will hate it. You need it anyway.</p></div>
+      <div class="gear-card"><div class="icon">▼</div><h4>Picks</h4><p>Start at 0.73mm. Go heavier as you progress. Buy 12 — you'll lose 11.</p></div>
+      <div class="gear-card"><div class="icon">═</div><h4>A Capo</h4><p>Shubb or Kyser. Unlocks every song in a different key without learning new chords.</p></div>
+      <div class="gear-card"><div class="icon">⟜</div><h4>A Strap</h4><p>Even if you sit. It changes how the guitar balances. Leather lasts forever.</p></div>
+      <div class="gear-card"><div class="icon">◐</div><h4>String Winder + Wire Cutters</h4><p>Change strings every 1-3 months. Old strings sound dead and feel awful.</p></div>
+      <div class="gear-card"><div class="icon">▤</div><h4>A Real Notebook</h4><p>Write down chord progressions, song ideas, things you noticed. The phone is too distracting.</p></div>
+      <div class="gear-card"><div class="icon">◈</div><h4>Headphones (electric)</h4><p>So you can practice at 11pm. Boss Katana Mini, NUX Mighty Plug, or any modeling amp with a headphone jack.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────── FOOTER ───────────────────── -->
+<footer>
+  <div class="mark">✦ SIX · STRINGS · INFINITE · ROADS ✦</div>
+  <p>
+    The guitar rewards the patient and humbles the proud.
+    Practice is not a chore — it's the daily conversation between
+    you and the only instrument that becomes a friend.
+  </p>
+  <div class="quote">— PLAY EVERY DAY · OR ALMOST EVERY DAY —</div>
+</footer>
+
+</body>
+</html>
